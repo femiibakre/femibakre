@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ * Design tokens (ported 1:1 from the reference design)
+ * ------------------------------------------------------------------ */
+:root {
+  /* Surfaces & ink */
+  --bg: #fff;
+  --ink: #101112;
+  --ink-soft: #4f5358;
+  --ink-faint: #73787f;
+  --line: #e1e3e6;
+  --line-soft: #eef0f2;
+  --surface: #f6f7f8;
+  --surface-soft: #fafafa;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.16s;
+  --duration-normal: 0.28s;
+}
+
+/* Expose tokens to Tailwind so `text-ink`, `bg-ink`, `border-ink`,
+   `font-sans`, `font-serif` resolve to the values above. Other tokens
+   are used inline via arbitrary values, e.g. `text-[var(--ink-soft)]`. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Protect portfolio images & videos from drag-saving and mobile long-press save */
+img,
+video {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Avatar "story ring" — animated Instagram-style conic gradient
+ * ------------------------------------------------------------------ */
+.story-ring {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 52px;
+  height: 52px;
+}
+
+.story-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: conic-gradient(
+    from 210deg,
+    #ffd600,
+    #ff7a00,
+    #ff0169,
+    #d300c5,
+    #7638fa,
+    #ffd600
+  );
+  animation: story-ring-cycle 5.2s ease-in-out infinite;
+}
+
+@keyframes story-ring-cycle {
+  0%,
+  18% {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+  52% {
+    opacity: 0.75;
+    transform: rotate(190deg) scale(1);
+  }
+  64%,
+  78% {
+    opacity: 0;
+    transform: rotate(270deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Staggered entrance — fade + rise on load.
+ * Set a per-element delay with the `[--enter-delay:NNNms]` utility
+ * or an inline `--enter-delay` style.
+ * ------------------------------------------------------------------ */
+@keyframes enter-stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-stage {
+  animation: enter-stage-in 0.56s var(--ease-out-expo) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/* ------------------------------------------------------------------ *
+ * Dotted underline that sweeps in on hover (used on the email link).
+ * Trigger comes from an ancestor with the `group` class.
+ * ------------------------------------------------------------------ */
+.dotted-sweep {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+
+.dotted-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-image: radial-gradient(circle, var(--ink-soft) 1px, transparent 1.2px);
+  background-size: 4px 2px;
+  background-repeat: repeat-x;
+  background-position: 0;
+  transform: scaleX(0);
+  transform-origin: 100%;
+  transition: transform 0.28s var(--ease-spring-soft);
+}
+
+.group:hover .dotted-sweep::after {
+  transform: scaleX(1);
+  transform-origin: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Link underline that grows from the left on hover.
+ * ------------------------------------------------------------------ */
+.link-grow {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.35s var(--ease-spring-soft);
+}
+
+.link-grow:hover {
+  background-size: 100% 1px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Tactile press — subtle scale-down while active.
+ * ------------------------------------------------------------------ */
+.interactive-press {
+  transition:
+    transform var(--duration-fast) var(--ease-spring-soft),
+    background-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out,
+    box-shadow var(--duration-normal) var(--ease-spring-soft);
+}
+
+.interactive-press:active {
+  transform: scale(0.975);
+}
+
+/* ------------------------------------------------------------------ *
+ * Dynamic Island — animated audio equalizer bars
+ * ------------------------------------------------------------------ */
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 0.9s var(--ease-spring-soft) infinite;
+}
+
+/* ------------------------------------------------------------------ *
+ * Story Viewer — smooth pop-in animation
+ * ------------------------------------------------------------------ */
+@keyframes story-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.story-dialog[open] {
+  animation: story-dialog-in 0.26s var(--ease-out-expo) both;
+}
+
+/* ------------------------------------------------------------------ *
+ * Scroll-driven reveal — subtle blur + wipe on scroll entry & exit
+ * Uses native CSS Scroll-Driven Animations with progressive enhancement
+ * and respects prefers-reduced-motion.
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes scroll-blur-wipe-in {
+      from {
+        opacity: 0.1;
+        filter: blur(6px);
+        clip-path: inset(-6px -6px 14% -6px);
+        translate: 0 12px;
+      }
+      to {
+        opacity: 1;
+        filter: blur(0px);
+        clip-path: inset(-6px -6px -6px -6px);
+        translate: 0 0;
+      }
+    }
+
+    @keyframes scroll-blur-wipe-out {
+      from {
+        opacity: 1;
+        filter: blur(0px);
+        clip-path: inset(-6px -6px -6px -6px);
+        translate: 0 0;
+      }
+      to {
+        opacity: 0.15;
+        filter: blur(5px);
+        clip-path: inset(12% -6px -6px -6px);
+        translate: 0 -10px;
+      }
+    }
+
+    .scroll-reveal {
+      animation:
+        scroll-blur-wipe-in auto linear backwards,
+        scroll-blur-wipe-out auto linear forwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%, exit 72% exit 100%;
+    }
+
+    .scroll-reveal-top {
+      animation: scroll-blur-wipe-out auto linear forwards;
+      animation-timeline: view();
+      animation-range: exit 70% exit 100%;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Respect reduced-motion preferences.
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .enter-stage,
+  .story-ring::before,
+  .eq-bar,
+  .story-dialog[open] {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
