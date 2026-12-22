@@ -12,7 +12,7 @@ export function Header() {
 
   return (
     <>
-      <header className="enter-stage relative flex items-center justify-between gap-4 pt-8 [--enter-delay:0ms] sm:pt-10">
+      <header className="enter-stage relative z-50 flex items-center justify-between gap-4 pt-8 [--enter-delay:0ms] sm:pt-10">
         {/* Wordmark */}
         <Link
           aria-label="Go to homepage"
