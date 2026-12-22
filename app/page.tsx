@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { content } from "@/lib/content";
 import { Avatar } from "@/components/Avatar";
 import { AppDock } from "@/components/AppDock";
-import { TrustedBrands } from "@/components/TrustedBrands";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Chip } from "@/components/Chip";
 
@@ -67,8 +66,9 @@ export default function Home() {
       {/* Tools & apps dock */}
       <AppDock />
 
-      {/* Trusted by brands */}
-      <TrustedBrands {...content.trustedBrands} />
+      {/* Trusted by brands — hidden for now. To restore, re-add:
+          import { TrustedBrands } from "@/components/TrustedBrands";
+          <TrustedBrands {...content.trustedBrands} /> */}
 
       {/* My work */}
       <section id="work" className="scroll-mt-24 pt-14 sm:pt-[76px]">
