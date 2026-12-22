@@ -207,7 +207,7 @@ export const content = {
   // --- My work (case studies & showcases) -------------------------
   work: [
     {
-      slug: "project-one",
+      slug: "thumbnaildesigns",
       title: "High-CTR YouTube Thumbnails",
       description:
         "Thumbnails built on visual psychology, extreme contrast, and mobile readability.",
@@ -293,7 +293,7 @@ export const content = {
       ],
     },
     {
-      slug: "project-two",
+      slug: "sportdesigns",
       title: "Sport & Casino Designs",
       description:
         "Matchday posters and high-impact promotional creatives built for sports and iGaming brands.",
