@@ -34,8 +34,9 @@ export function MediaGuard() {
   return null;
 }
 
-function aspectClass(aspect?: "16/9" | "4/3" | "1/1") {
+function aspectClass(aspect?: "16/9" | "4/3" | "4/5" | "1/1") {
   if (aspect === "16/9") return "aspect-[16/9]";
+  if (aspect === "4/5") return "aspect-[4/5]";
   if (aspect === "1/1") return "aspect-square";
   return "aspect-[4/3]";
 }
@@ -65,8 +66,8 @@ export function ProtectedGallery({
   return (
     <>
       <div
-        className={`mt-8 grid gap-5 ${
-          mediaType === "videos" ? "grid-cols-1" : "grid-cols-1"
+        className={`mt-8 grid items-start gap-5 ${
+          mediaType === "videos" ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"
         }`}
       >
         {items.map((item, idx) => {
@@ -195,7 +196,7 @@ export function ProtectedGallery({
               </button>
             </div>
             <div
-              className={`relative w-full ${aspectClass(
+              className={`relative max-h-[82vh] w-full ${aspectClass(
                 lightboxItem.aspect ?? defaultAspect
               )}`}
             >

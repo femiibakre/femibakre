@@ -1,7 +1,25 @@
+import type { CSSProperties } from "react";
 import { content } from "@/lib/content";
 import { Avatar } from "@/components/Avatar";
+import { AppDock } from "@/components/AppDock";
+import { TrustedBrands } from "@/components/TrustedBrands";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Chip } from "@/components/Chip";
+
+function renderRichText(text: string) {
+  return text.split(/(_[^_]+_)/g).map((part, i) =>
+    part.startsWith("_") && part.endsWith("_") ? (
+      <em
+        key={i}
+        className="italic underline decoration-[var(--ink-faint)] underline-offset-[3px]"
+      >
+        {part.slice(1, -1)}
+      </em>
+    ) : (
+      part
+    )
+  );
+}
 
 export default function Home() {
   const [chipOne, chipTwo] = content.hero.building;
@@ -9,26 +27,48 @@ export default function Home() {
   return (
     <main>
       {/* Hero */}
-      <section id="home" className="scroll-reveal-top scroll-mt-24 pb-0 pt-10 sm:pt-20">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
-          <div className="enter-stage shrink-0 [--enter-delay:40ms] sm:pt-0.5">
-            <Avatar />
+      <section id="home" className="scroll-reveal-top scroll-mt-24 pb-0 pt-10 sm:pt-16">
+        <div className="flex flex-col items-center">
+          <div className="enter-stage shrink-0 [--enter-delay:40ms]">
+            <Avatar size="portrait" />
           </div>
-          <div className="space-y-4 text-[14.5px] leading-[1.65] tracking-[-0.006em] text-ink sm:space-y-5 sm:text-[14px] sm:leading-[1.6]">
-            <h1 className="enter-stage font-medium [--enter-delay:70ms]">
-              {content.name}, {content.roleHeadline}
+          <div className="enter-stage mt-4 text-center [--enter-delay:100ms]">
+            <h1 className="text-[16px] font-semibold leading-tight tracking-[-0.02em] text-ink">
+              {content.name}
             </h1>
-            <p className="enter-stage [--enter-delay:130ms]">
-              {content.hero.intro}
-            </p>
-            <p className="enter-stage [--enter-delay:190ms]">
-              I&apos;m currently designing and building <Chip {...chipOne} /> and{" "}
-              <Chip {...chipTwo} />
-              {content.hero.closing}
+            <p className="mt-1 text-[12.5px] leading-snug text-[var(--ink-faint)]">
+              <span className="italic">{content.pronunciation}</span>
+              <span aria-hidden className="mx-1.5 text-[var(--line)]">
+                ·
+              </span>
+              <span>{content.pronouns}</span>
             </p>
           </div>
         </div>
+
+        <div className="mt-8 space-y-4 text-[14.5px] leading-[1.85] tracking-[-0.006em] text-ink sm:mt-10 sm:space-y-5 sm:text-[14px] sm:leading-[1.85]">
+          {content.hero.paragraphs.map((paragraph, i) => (
+            <p
+              key={i}
+              className="enter-stage"
+              style={{ "--enter-delay": `${165 + i * 35}ms` } as CSSProperties}
+            >
+              {renderRichText(paragraph)}
+            </p>
+          ))}
+          <p className="enter-stage [--enter-delay:235ms]">
+            I&apos;m currently designing and building <Chip {...chipOne} /> and{" "}
+            <Chip {...chipTwo} />
+            {content.hero.closing}
+          </p>
+        </div>
       </section>
+
+      {/* Tools & apps dock */}
+      <AppDock />
+
+      {/* Trusted by brands */}
+      <TrustedBrands {...content.trustedBrands} />
 
       {/* My work */}
       <section id="work" className="scroll-mt-24 pt-14 sm:pt-[76px]">
@@ -88,12 +128,28 @@ export default function Home() {
           <p className="mt-2 text-[13.5px] leading-[1.6] text-[var(--ink-soft)] sm:text-[13px]">
             {content.contact.body}
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px] sm:text-[13px]">
+          <div className="mt-4 flex flex-col items-start gap-2 text-[13.5px] sm:text-[13px]">
             <a
-              href={`mailto:${content.email}`}
+              href={content.gmailUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 py-1 font-medium text-ink active:scale-[0.98]"
             >
               <span className="dotted-sweep">Send an email</span>
+              <span
+                aria-hidden
+                className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              >
+                ↗
+              </span>
+            </a>
+            <a
+              href={content.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 py-1 font-medium text-ink active:scale-[0.98]"
+            >
+              <span className="dotted-sweep">Chat on WhatsApp</span>
               <span
                 aria-hidden
                 className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

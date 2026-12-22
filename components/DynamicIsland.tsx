@@ -261,10 +261,8 @@ export function DynamicIsland() {
           onClick={() => setExpanded(true)}
           aria-expanded={false}
           aria-label={`Local time in ${content.location} is ${timeString} ${content.timezoneLabel}. Click to open music player.`}
-          className={`interactive-press group inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1.5 text-[11px] leading-none backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:gap-2 sm:px-3.5 sm:text-[12px] ${
-            scrolled
-              ? "border-[var(--line)] bg-white/95 shadow-[0_10px_28px_rgba(16,17,18,0.12)]"
-              : "border-[var(--line)] bg-[var(--surface-soft)]/90 shadow-[0_2px_10px_rgba(16,17,18,0.04)] hover:bg-white"
+          className={`ios-glass-pill interactive-press group inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] leading-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:gap-1.5 sm:px-3 sm:text-[11.5px] ${
+            scrolled ? "scale-[1.01]" : ""
           }`}
         >
           <span
@@ -292,7 +290,7 @@ export function DynamicIsland() {
         <div
           role="dialog"
           aria-label="Dynamic Island Music Player"
-          className="w-[344px] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[28px] border border-white/15 bg-[#101112]/95 p-4 text-white shadow-[0_24px_60px_rgba(16,17,18,0.34)] backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="ios-glass-dark w-[344px] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[32px] p-4 text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
         >
           {/* Top row: clock + collapse */}
           <div className="mb-3 flex items-center justify-between gap-2">

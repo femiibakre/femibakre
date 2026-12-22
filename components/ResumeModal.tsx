@@ -49,11 +49,11 @@ export function ResumeModal({
       }}
       onClick={handleBackdropClick}
       aria-label={`${content.name} Resume`}
-      className="m-auto h-[92dvh] max-h-[860px] w-[96vw] overflow-hidden rounded-xl border border-[var(--line)] bg-white p-0 text-ink shadow-[0_28px_80px_rgba(16,17,18,0.28)] backdrop:bg-black/45 backdrop:backdrop-blur-sm sm:h-[88vh] sm:w-[min(92vw,840px)] sm:rounded-2xl"
+      className="ios-glass-surface m-auto h-[92dvh] max-h-[860px] w-[96vw] overflow-hidden rounded-[24px] p-0 text-ink backdrop:bg-black/40 backdrop:backdrop-blur-md sm:h-[88vh] sm:w-[min(92vw,840px)] sm:rounded-[28px]"
     >
       <div className="flex h-full flex-col">
         {/* Top bar with Download Resume + Close buttons */}
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--surface-soft)] px-3.5 py-2.5 sm:gap-3 sm:px-5 sm:py-3">
+        <div className="flex items-center justify-between gap-2 border-b border-black/[0.06] bg-white/70 px-4 py-3 backdrop-blur-xl sm:gap-3 sm:px-5 sm:py-3.5">
           <div className="min-w-0">
             <h2 className="truncate text-[13.5px] font-semibold text-ink">
               {content.name} — Resume
@@ -157,7 +157,7 @@ export function ResumeModal({
                     Summary
                   </h3>
                   <p className="mt-2 text-[var(--ink-soft)]">
-                    {content.hero.intro}
+                    {content.hero.paragraphs.join(" ").replace(/_/g, "")}
                   </p>
                 </section>
 

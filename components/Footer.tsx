@@ -2,8 +2,8 @@ import { content } from "@/lib/content";
 
 export function Footer() {
   return (
-    <footer className="scroll-reveal pb-10 pt-12 sm:pb-12 sm:pt-16">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[var(--ink-soft)] sm:text-[12px]">
+    <footer className="scroll-reveal mt-14 border-t border-[var(--line-soft)] pb-10 pt-8 sm:mt-16 sm:pb-12 sm:pt-10">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] font-medium text-[var(--ink-soft)]">
         {content.socials.map((s) => (
           <a
             key={s.label}
@@ -16,7 +16,7 @@ export function Footer() {
           </a>
         ))}
       </div>
-      <div className="mt-6 text-[11px] text-[var(--ink-faint)]">
+      <div className="mt-5 text-[11.5px] text-[var(--ink-faint)]">
         <span>
           © {content.copyrightYear} {content.name} — All rights reserved
         </span>

@@ -11,7 +11,7 @@ export type GalleryItem = {
   title: string;
   caption?: string;
   src?: string; // e.g. "/images/thumbnails/thumb-1.jpg" or "/videos/video.mp4"
-  aspect?: "16/9" | "4/3" | "1/1";
+  aspect?: "16/9" | "4/3" | "4/5" | "1/1";
 };
 
 export type WorkProject = {
@@ -36,6 +36,14 @@ export type SideProject = {
   gradient: string;
   image?: string;
   comingSoon?: boolean;
+};
+
+export type BrandItem = {
+  id: string;
+  name: string;
+  logo?: string; // e.g. "/images/brands/iao-pharma.svg"
+  href?: string; // optional link to case study or website
+  placeholder?: boolean;
 };
 
 export type BuildingChip = {
@@ -68,9 +76,13 @@ export type StoryItem = {
 export const content = {
   // --- Identity ---------------------------------------------------
   name: "Femi Bakre",
+  pronunciation: "feh-mee bah-kreh",
+  pronouns: "he/him",
   title: "Product Designer", // used in the tab title & metadata
   roleHeadline: "a product designer, brand and motion designer, and a cracked thumbnail designer.", // shown after your name in the hero
   email: "bakreoluwafemi22@gmail.com",
+  gmailUrl: "https://mail.google.com/mail/?view=cm&fs=1&to=bakreoluwafemi22@gmail.com",
+  whatsappUrl: "https://wa.me/2348108145962",
   siteUrl: "https://femibakre.com",
   location: "Lagos",
   timezone: "Africa/Lagos",
@@ -145,15 +157,21 @@ export const content = {
 
   // --- Top-right navigation --------------------------------------
   nav: [
-    { label: "Download Resume", href: "#resume", action: "resume" },
-    { label: "Email", href: "mailto:bakreoluwafemi22@gmail.com" },
+    { label: "Resume", href: "#resume", action: "resume" },
+    {
+      label: "Email",
+      href: "https://mail.google.com/mail/?view=cm&fs=1&to=bakreoluwafemi22@gmail.com",
+    },
+    { label: "WhatsApp", href: "https://wa.me/2348108145962" },
   ] as NavItem[],
 
   // --- Hero -------------------------------------------------------
   hero: {
-    intro:
-      "I'm most interested in the point where visual craft meets real product behaviour—turning complex ideas into interfaces that feel clear, expressive, and enjoyable to use.",
-    // The second paragraph reads: "I'm currently designing and building
+    // Wrap any phrase in _underscores_ to italicize & underline it.
+    paragraphs: [
+      "An _award-winning designer_ turning ideas into brands, digital products, and things people love to interact with. I'm a _brand and product designer_, _motion and video editor_, _youtube thumbnail designer_, with a soft spot for ambitious ideas, thoughtful details, and making complicated things feel simple.",
+    ],
+    // The final paragraph reads: "Lately, I've been designing and building
     // <chip> and <chip><closing>". Edit the chips and closing text below.
     building: [
       {
@@ -166,7 +184,24 @@ export const content = {
       },
     ] as BuildingChip[],
     closing:
-      ", while studying computer engineering and getting closer to the technical side of the products I design.",
+      ", while studying computer engineering in my 4th year, experimenting with AI, getting closer to the technical side of the products I design, and exploring just how much one person can create.",
+  },
+
+  // --- Trusted by brands ------------------------------------------
+  trustedBrands: {
+    heading: "Trusted by 20 brands",
+    description:
+      "Pharma, fintech, fashion, food and education. Open any of them to see the work.",
+    brands: [
+      { id: "iao-pharma", name: "IAO Pharma" },
+      { id: "carlos-pharma", name: "Carlos Pharmaceuticals" },
+      { id: "kryptfo", name: "Kryptfo" },
+      { id: "triple-c", name: "Triple C" },
+      { id: "joes-spanish-wines", name: "Joe's Spanish Wines" },
+      { id: "design-altitude", name: "Design Altitude" },
+      { id: "data-sphere", name: "Data Sphere" },
+      { id: "curve", name: "Curve" },
+    ] as BrandItem[],
   },
 
   // --- My work (case studies & showcases) -------------------------
@@ -259,15 +294,47 @@ export const content = {
     },
     {
       slug: "project-two",
-      title: "Coming Soon",
-      description: "Coming soon.",
-      category: "UI/UX & Product",
+      title: "Sport & Casino Designs",
+      description:
+        "Matchday posters and high-impact promotional creatives built for sports and iGaming brands.",
+      category: "Sport & Casino",
       mediaType: "images",
       aspectRatio: "4/3",
-      uploadFolder: "public/images/uiux/",
+      uploadFolder: "public/images/sport-casino/",
       gradient: "linear-gradient(135deg,#e9efff 0%,#f3ecff 100%)",
-      comingSoon: true,
-      gallery: [],
+      image: "/images/sport-casino/2.jpg",
+      gallery: [
+        {
+          title: "Spain vs France — Matchday",
+          caption: "FIFA World Cup Poster",
+          src: "/images/sport-casino/2.jpg",
+          aspect: "4/5",
+        },
+        {
+          title: "Argentina vs England — Matchday",
+          caption: "FIFA World Cup Poster",
+          src: "/images/sport-casino/1.jpg",
+          aspect: "4/5",
+        },
+        {
+          title: "100% First Deposit Bonus",
+          caption: "TreasureLife Promo Creative",
+          src: "/images/sport-casino/4.jpg",
+          aspect: "4/5",
+        },
+        {
+          title: "Instant Naira & Crypto Deposits",
+          caption: "TreasureLife Feature Creative",
+          src: "/images/sport-casino/5.jpg",
+          aspect: "4/5",
+        },
+        {
+          title: "Spin & Win Big",
+          caption: "TreasureLife Casino Campaign",
+          src: "/images/sport-casino/3.jpg",
+          aspect: "1/1",
+        },
+      ],
     },
     {
       slug: "project-three",

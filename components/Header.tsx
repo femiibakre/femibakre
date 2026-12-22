@@ -23,7 +23,7 @@ export function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-6 text-[13px] sm:flex">
+        <nav className="hidden items-center gap-4 text-[12.5px] sm:flex">
           {content.nav.map((item) =>
             item.action === "resume" ? (
               <button
@@ -38,6 +38,9 @@ export function Header() {
               <a
                 key={item.label}
                 href={item.href}
+                {...(/^https?:/.test(item.href)
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
                 className="link-grow py-0.5 text-[var(--ink-soft)] transition-colors duration-200 hover:text-ink"
               >
                 {item.label}
@@ -76,6 +79,9 @@ export function Header() {
                 <a
                   key={item.label}
                   href={item.href}
+                  {...(/^https?:/.test(item.href)
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                   onClick={() => setOpen(false)}
                   className="block rounded-lg px-3.5 py-2.5 text-[14px] text-[var(--ink-soft)] transition-colors hover:bg-[var(--surface)] hover:text-ink"
                 >
