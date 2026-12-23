@@ -23,7 +23,7 @@ export function Thumb({
           alt={title}
           fill
           draggable={false}
-          sizes="(max-width: 640px) 100vw, 320px"
+          sizes="(max-width: 640px) 100vw, 600px"
           className="pointer-events-none select-none object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
         />
         <div aria-hidden="true" className="absolute inset-0 z-10" />

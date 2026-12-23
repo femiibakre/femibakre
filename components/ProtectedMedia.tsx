@@ -46,13 +46,27 @@ export function ProtectedGallery({
   mediaType,
   gradient,
   defaultAspect = "16/9",
+  columns,
 }: {
   items: GalleryItem[];
   mediaType: "images" | "videos";
   gradient: string;
   defaultAspect?: "16/9" | "4/3";
+  columns?: 1 | 2 | 3;
 }) {
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
+  const gridClass =
+    mediaType === "videos" || columns === 1
+      ? "grid-cols-1"
+      : columns === 3
+        ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+        : "grid-cols-1 sm:grid-cols-2";
+  const imageSizes =
+    mediaType === "videos" || columns === 1
+      ? "(max-width: 640px) 100vw, 1180px"
+      : columns === 3
+        ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+        : "(max-width: 640px) 100vw, 580px";
 
   useEffect(() => {
     if (!lightboxItem) return;
@@ -65,11 +79,7 @@ export function ProtectedGallery({
 
   return (
     <>
-      <div
-        className={`mt-8 grid items-start gap-5 ${
-          mediaType === "videos" ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"
-        }`}
-      >
+      <div className={`mt-8 grid items-start gap-x-5 gap-y-8 ${gridClass}`}>
         {items.map((item, idx) => {
           const ratio = aspectClass(item.aspect ?? defaultAspect);
 
@@ -79,12 +89,12 @@ export function ProtectedGallery({
               data-protected-media
               onContextMenu={(e) => e.preventDefault()}
               onDragStart={(e) => e.preventDefault()}
-              className="enter-stage overflow-hidden rounded-xl border border-[var(--line)] bg-white"
-              style={{ ["--enter-delay" as string]: `${120 + idx * 55}ms` }}
+              className="enter-stage"
+              style={{ ["--enter-delay" as string]: `${120 + idx * 45}ms` }}
             >
               {mediaType === "videos" ? (
                 item.src ? (
-                  <div className="relative bg-black">
+                  <div className="relative overflow-hidden rounded-xl bg-black">
                     <video
                       src={item.src}
                       controls
@@ -103,13 +113,13 @@ export function ProtectedGallery({
                   </div>
                 ) : (
                   <div
-                    className={`relative flex ${ratio} flex-col items-center justify-center p-6 text-center`}
+                    className={`relative flex ${ratio} flex-col items-center justify-center overflow-hidden rounded-xl p-6 text-center`}
                     style={{ background: gradient }}
                   >
                     <span className="font-serif text-[1.6rem] italic text-ink/35">
                       {item.title}
                     </span>
-                    <span className="mt-2 rounded-full border border-ink/10 bg-white/75 px-3 py-1 text-[11.5px] text-[var(--ink-soft)]">
+                    <span className="mt-2 rounded-full bg-white/75 px-3 py-1 text-[11.5px] text-[var(--ink-soft)]">
                       Video coming soon
                     </span>
                   </div>
@@ -119,15 +129,15 @@ export function ProtectedGallery({
                   type="button"
                   onClick={() => setLightboxItem(item)}
                   aria-label={`View ${item.title} larger`}
-                  className={`group relative block w-full cursor-zoom-in overflow-hidden ${ratio}`}
+                  className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-xl ${ratio}`}
                 >
                   <Image
                     src={item.src}
                     alt={item.title}
                     fill
                     draggable={false}
-                    sizes="(max-width: 640px) 100vw, 640px"
-                    className="pointer-events-none select-none object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                    sizes={imageSizes}
+                    className="pointer-events-none select-none object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
                   />
                   {/* Transparent protective shield prevents right-click/drag on image */}
                   <div
@@ -137,32 +147,27 @@ export function ProtectedGallery({
                 </button>
               ) : (
                 <div
-                  className={`relative flex ${ratio} flex-col items-center justify-center p-6 text-center`}
+                  className={`relative flex ${ratio} flex-col items-center justify-center overflow-hidden rounded-xl p-6 text-center`}
                   style={{ background: gradient }}
                 >
                   <span className="font-serif text-[1.6rem] italic text-ink/35">
                     {item.title}
                   </span>
-                  <span className="mt-2 rounded-full border border-ink/10 bg-white/75 px-3 py-1 text-[11.5px] text-[var(--ink-soft)]">
+                  <span className="mt-2 rounded-full bg-white/75 px-3 py-1 text-[11.5px] text-[var(--ink-soft)]">
                     {item.aspect ?? defaultAspect} · Upload ready
                   </span>
                 </div>
               )}
 
-              <figcaption className="flex items-center justify-between gap-3 border-t border-[var(--line-soft)] px-4 py-3">
-                <div className="min-w-0">
-                  <div className="truncate text-[13px] font-medium text-ink">
-                    {item.title}
+              <figcaption className="mt-2.5 px-0.5">
+                {item.caption && (
+                  <div className="truncate text-[12px] leading-[1.4] text-[var(--ink-faint)]">
+                    {item.caption}
                   </div>
-                  {item.caption && (
-                    <div className="truncate text-[12px] text-[var(--ink-faint)]">
-                      {item.caption}
-                    </div>
-                  )}
+                )}
+                <div className="mt-0.5 text-[14px] font-semibold leading-[1.35] tracking-[-0.01em] text-ink">
+                  {item.title}
                 </div>
-                <span className="shrink-0 rounded-full border border-[var(--line-soft)] bg-[var(--surface-soft)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--ink-faint)]">
-                  Protected
-                </span>
               </figcaption>
             </figure>
           );

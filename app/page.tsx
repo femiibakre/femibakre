@@ -31,11 +31,14 @@ export default function Home() {
           <div className="enter-stage shrink-0 [--enter-delay:40ms]">
             <Avatar size="portrait" />
           </div>
-          <div className="enter-stage mt-4 text-center [--enter-delay:100ms]">
-            <h1 className="text-[16px] font-semibold leading-tight tracking-[-0.02em] text-ink">
+        </div>
+
+        <div className="mx-auto mt-8 max-w-[640px] space-y-5 text-[14.5px] leading-[1.75] tracking-[-0.006em] text-ink sm:mt-10 sm:text-[14px] sm:leading-[1.75]">
+          <div className="enter-stage [--enter-delay:100ms]">
+            <h1 className="font-medium leading-[1.45] text-ink">
               {content.name}
             </h1>
-            <p className="mt-1 text-[12.5px] leading-snug text-[var(--ink-faint)]">
+            <p className="mt-0.5 text-[12.5px] leading-snug text-[var(--ink-faint)]">
               <span className="italic">{content.pronunciation}</span>
               <span aria-hidden className="mx-1.5 text-[var(--line)]">
                 ·
@@ -43,20 +46,18 @@ export default function Home() {
               <span>{content.pronouns}</span>
             </p>
           </div>
-        </div>
 
-        <div className="mt-8 space-y-4 text-[14.5px] leading-[1.85] tracking-[-0.006em] text-ink sm:mt-10 sm:space-y-5 sm:text-[14px] sm:leading-[1.85]">
           {content.hero.paragraphs.map((paragraph, i) => (
             <p
               key={i}
               className="enter-stage"
-              style={{ "--enter-delay": `${165 + i * 35}ms` } as CSSProperties}
+              style={{ "--enter-delay": `${155 + i * 35}ms` } as CSSProperties}
             >
               {renderRichText(paragraph)}
             </p>
           ))}
-          <p className="enter-stage [--enter-delay:235ms]">
-            I&apos;m currently designing and building <Chip {...chipOne} /> and{" "}
+          <p className="enter-stage [--enter-delay:225ms]">
+            I&apos;m currently designing, building <Chip {...chipOne} /> and{" "}
             <Chip {...chipTwo} />
             {content.hero.closing}
           </p>
@@ -82,32 +83,6 @@ export default function Home() {
             <ProjectCard
               key={project.slug}
               href={project.comingSoon ? undefined : `/work/${project.slug}`}
-              title={project.title}
-              description={project.description}
-              gradient={project.gradient}
-              image={project.image}
-              comingSoon={project.comingSoon}
-              enterDelay={220 + i * 60}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* Side projects */}
-      <section id="side" className="scroll-mt-24 pt-14 sm:pt-[76px]">
-        <div className="scroll-reveal mb-5 sm:mb-6">
-          <h2 className="text-[14px] font-semibold leading-[21px] text-ink">
-            Side projects
-          </h2>
-          <p className="mt-2 max-w-[540px] text-[13.5px] leading-[1.6] text-ink">
-            {content.sideIntro}
-          </p>
-        </div>
-        <div className="grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 sm:gap-y-8">
-          {content.side.map((project, i) => (
-            <ProjectCard
-              key={`${project.title}-${i}`}
-              href={project.comingSoon ? undefined : project.href}
               title={project.title}
               description={project.description}
               gradient={project.gradient}

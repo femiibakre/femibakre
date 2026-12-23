@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
+import { BackBar } from "@/components/BackBar";
 import { Footer } from "@/components/Footer";
 import { DynamicIsland } from "@/components/DynamicIsland";
 import { MediaGuard } from "@/components/ProtectedMedia";
@@ -50,8 +51,9 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col overflow-x-clip">
         <MediaGuard />
         <DynamicIsland />
-        <div className="relative z-10 mx-auto w-full max-w-[640px] px-4 sm:px-5">
+        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-4 sm:px-8">
           <Header />
+          <BackBar />
           {children}
           <Footer />
         </div>

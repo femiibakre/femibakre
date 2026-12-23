@@ -21,6 +21,7 @@ export type WorkProject = {
   category: string;
   mediaType: "images" | "videos";
   aspectRatio?: "16/9" | "4/3";
+  galleryColumns?: 1 | 2 | 3;
   uploadFolder: string;
   gradient: string; // placeholder thumbnail background
   image?: string; // e.g. "/images/thumbs/project-one.jpg" (overrides gradient)
@@ -175,11 +176,11 @@ export const content = {
     // <chip> and <chip><closing>". Edit the chips and closing text below.
     building: [
       {
-        label: "Coming soon",
+        label: "Orynlabs",
         color: "linear-gradient(135deg,#7c9cff,#5b73ff)",
       },
       {
-        label: "Coming soon",
+        label: "TeeketAfrica",
         color: "linear-gradient(135deg,#ffb37c,#ff5b8a)",
       },
     ] as BuildingChip[],
@@ -214,6 +215,7 @@ export const content = {
       category: "YouTube Thumbnails",
       mediaType: "images",
       aspectRatio: "16/9",
+      galleryColumns: 3,
       uploadFolder: "public/images/thumbnails/",
       gradient: "linear-gradient(135deg,#ffe9e9 0%,#fff3d6 100%)",
       image: "/images/thumbnails/1.webp",
@@ -225,9 +227,9 @@ export const content = {
           aspect: "16/9",
         },
         {
-          title: "4:00 Hours",
+          title: "Watch Before Moving!",
           caption: "Thumbnail 02",
-          src: "/images/thumbnails/2.webp",
+          src: "/images/thumbnails/13.jpg",
           aspect: "16/9",
         },
         {
@@ -237,56 +239,62 @@ export const content = {
           aspect: "16/9",
         },
         {
-          title: "It's All Rigged?",
+          title: "4:00 Hours",
           caption: "Thumbnail 04",
+          src: "/images/thumbnails/2.webp",
+          aspect: "16/9",
+        },
+        {
+          title: "It's All Rigged?",
+          caption: "Thumbnail 05",
           src: "/images/thumbnails/4.webp",
           aspect: "16/9",
         },
         {
           title: "Show Me The Money",
-          caption: "Thumbnail 05",
+          caption: "Thumbnail 06",
           src: "/images/thumbnails/5.webp",
           aspect: "16/9",
         },
         {
           title: "Stablecoin In Nigeria",
-          caption: "Thumbnail 06",
+          caption: "Thumbnail 07",
           src: "/images/thumbnails/6.webp",
           aspect: "16/9",
         },
         {
           title: "Who Gets Rich?",
-          caption: "Thumbnail 07",
+          caption: "Thumbnail 08",
           src: "/images/thumbnails/7.webp",
           aspect: "16/9",
         },
         {
           title: "It's All One Big Lie",
-          caption: "Thumbnail 08",
+          caption: "Thumbnail 09",
           src: "/images/thumbnails/8.webp",
           aspect: "16/9",
         },
         {
           title: "Wild Tech News",
-          caption: "Thumbnail 09",
+          caption: "Thumbnail 10",
           src: "/images/thumbnails/9.webp",
           aspect: "16/9",
         },
         {
           title: "The AI Bubble Explained",
-          caption: "Thumbnail 10",
+          caption: "Thumbnail 11",
           src: "/images/thumbnails/10.webp",
           aspect: "16/9",
         },
         {
           title: "I Only Need One Job",
-          caption: "Thumbnail 11",
+          caption: "Thumbnail 12",
           src: "/images/thumbnails/11.webp",
           aspect: "16/9",
         },
         {
           title: "158 Years Gone",
-          caption: "Thumbnail 12",
+          caption: "Thumbnail 13",
           src: "/images/thumbnails/12.webp",
           aspect: "16/9",
         },
@@ -335,30 +343,6 @@ export const content = {
           aspect: "1/1",
         },
       ],
-    },
-    {
-      slug: "project-three",
-      title: "Coming Soon",
-      description: "Coming soon.",
-      category: "Motion Design",
-      mediaType: "videos",
-      aspectRatio: "16/9",
-      uploadFolder: "public/videos/",
-      gradient: "linear-gradient(135deg,#eafff3 0%,#e6f2ff 100%)",
-      comingSoon: true,
-      gallery: [],
-    },
-    {
-      slug: "project-four",
-      title: "Coming Soon",
-      description: "Coming soon.",
-      category: "Brand & Print",
-      mediaType: "images",
-      aspectRatio: "4/3",
-      uploadFolder: "public/images/brand/",
-      gradient: "linear-gradient(135deg,#fff4e6 0%,#f0e9ff 100%)",
-      comingSoon: true,
-      gallery: [],
     },
   ] as WorkProject[],
 

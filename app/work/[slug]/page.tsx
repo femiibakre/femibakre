@@ -29,23 +29,9 @@ export default async function WorkPage({ params }: Params) {
   if (!project || project.comingSoon) notFound();
 
   return (
-    <main className="scroll-mt-24 pt-10 sm:pt-20">
-      {/* Back link */}
-      <Link
-        href="/#work"
-        className="group inline-flex items-center gap-2 py-1 text-[13.5px] font-medium text-[var(--ink-soft)] transition-colors hover:text-ink sm:py-0 sm:text-[13px]"
-      >
-        <span
-          aria-hidden
-          className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-0.5"
-        >
-          ←
-        </span>
-        Work
-      </Link>
-
+    <main className="scroll-mt-24 pt-6 sm:pt-8">
       {/* Title */}
-      <header className="enter-stage mt-5 [--enter-delay:70ms] sm:mt-6">
+      <header className="enter-stage [--enter-delay:70ms]">
         <span className="text-[12px] font-medium uppercase tracking-[0.08em] text-[var(--ink-faint)]">
           {project.category}
         </span>
@@ -63,11 +49,12 @@ export default async function WorkPage({ params }: Params) {
         mediaType={project.mediaType}
         gradient={project.gradient}
         defaultAspect={project.aspectRatio ?? "16/9"}
+        columns={project.galleryColumns}
       />
 
       <div className="mt-12 border-t border-[var(--line)] pt-6 text-[13px]">
         <Link
-          href="/#work"
+          href="/"
           className="group inline-flex items-center gap-2 font-medium text-ink"
         >
           <span
