@@ -9,6 +9,7 @@ type Props = {
   href?: string;
   gradient: string;
   image?: string;
+  video?: string;
   enterDelay?: number;
   comingSoon?: boolean;
   lead?: boolean;
@@ -25,6 +26,7 @@ export function ProjectCard({
   href,
   gradient,
   image,
+  video,
   enterDelay = 0,
   comingSoon = false,
   lead = false,
@@ -46,6 +48,7 @@ export function ProjectCard({
           title={title}
           gradient={gradient}
           image={image}
+          video={video}
           sizes={
             lead
               ? "(max-width: 700px) 100vw, 920px"

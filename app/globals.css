@@ -455,6 +455,21 @@ video {
   }
 }
 
+@keyframes pixel-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.group\/bio:hover .pixel-hop,
+.group\/chip:hover .pixel-hop {
+  animation: pixel-hop 0.36s steps(3, end);
+}
+
 .pixel-blink {
   animation: pixel-blink 1.1s steps(1, end) infinite;
 }

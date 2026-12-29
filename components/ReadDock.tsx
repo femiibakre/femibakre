@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ArrowUp } from "pixelarticons/react";
 
 type DockItem = {
   id: string;
@@ -166,9 +167,9 @@ export function ReadDock({
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Scroll to top"
-          className="interactive-press inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[8px] bg-[var(--surface)] text-[13px] font-medium text-ink transition-colors hover:bg-[var(--line-soft)]"
+          className="interactive-press inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[8px] bg-[var(--surface)] text-ink transition-colors hover:bg-[var(--line-soft)]"
         >
-          ↑
+          <ArrowUp width={16} height={16} aria-hidden="true" />
         </button>
       </div>
     </div>

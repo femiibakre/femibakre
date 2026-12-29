@@ -1,4 +1,13 @@
 import type { Metadata } from "next";
+import {
+  BookOpen,
+  Briefcase,
+  Car,
+  Coffee,
+  Download,
+  Mail,
+  MessageText,
+} from "pixelarticons/react";
 import { content } from "@/lib/content";
 import type { ResumeExperience } from "@/lib/content";
 import { Avatar } from "@/components/Avatar";
@@ -12,80 +21,43 @@ function ExperiencePixelIcon({ icon }: { icon: ResumeExperience["icon"] }) {
   switch (icon) {
     case "car":
       return (
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 16 16"
-          fill="none"
+        <Car
+          width={24}
+          height={24}
           aria-hidden="true"
-          shapeRendering="crispEdges"
-          className="mt-0.5 shrink-0"
-        >
-          <rect x="4" y="4" width="8" height="4" fill="#4f5358" />
-          <rect x="5" y="5" width="6" height="2" fill="#e6f4ea" />
-          <rect x="2" y="7" width="12" height="4" fill="#101112" />
-          <rect x="3" y="8" width="2" height="1" fill="#83df9a" />
-          <rect x="11" y="8" width="2" height="1" fill="#83df9a" />
-          <rect x="3" y="11" width="3" height="2" fill="#4f5358" />
-          <rect x="10" y="11" width="3" height="2" fill="#4f5358" />
-        </svg>
+          className="mt-0.5 shrink-0 text-[#d97757]"
+        />
       );
     case "agency":
       return (
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 16 16"
-          fill="none"
+        <Briefcase
+          width={24}
+          height={24}
           aria-hidden="true"
-          shapeRendering="crispEdges"
-          className="mt-0.5 shrink-0"
-        >
-          <rect x="2" y="9" width="5" height="5" fill="#101112" />
-          <rect x="9" y="9" width="5" height="5" fill="#42b465" />
-          <rect x="5" y="3" width="6" height="5" fill="#83df9a" />
-          <rect x="7" y="5" width="2" height="1" fill="#0c1f13" />
-        </svg>
+          className="mt-0.5 shrink-0 text-[#5b73ff]"
+        />
       );
     case "freelance":
     default:
       return (
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 16 16"
-          fill="none"
+        <Coffee
+          width={24}
+          height={24}
           aria-hidden="true"
-          shapeRendering="crispEdges"
-          className="mt-0.5 shrink-0"
-        >
-          <rect x="3" y="6" width="8" height="7" fill="#101112" />
-          <rect x="11" y="8" width="2" height="3" fill="#4f5358" />
-          <rect x="4" y="7" width="6" height="1" fill="#83df9a" />
-          <rect x="5" y="3" width="1" height="2" fill="#73787f" />
-          <rect x="8" y="2" width="1" height="3" fill="#73787f" />
-        </svg>
+          className="mt-0.5 shrink-0 text-[var(--signal-strong)]"
+        />
       );
   }
 }
 
 function GraduationPixelIcon() {
   return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 16 16"
-      fill="none"
+    <BookOpen
+      width={24}
+      height={24}
       aria-hidden="true"
-      shapeRendering="crispEdges"
-      className="mt-0.5 shrink-0"
-    >
-      <rect x="4" y="4" width="8" height="2" fill="#101112" />
-      <rect x="2" y="5" width="12" height="2" fill="#101112" />
-      <rect x="4" y="7" width="8" height="4" fill="#4f5358" />
-      <rect x="6" y="8" width="4" height="2" fill="#83df9a" />
-      <rect x="13" y="7" width="1" height="5" fill="#42b465" />
-    </svg>
+      className="mt-0.5 shrink-0 text-[#4a73e8]"
+    />
   );
 }
 
@@ -120,23 +92,14 @@ export default function ResumePage() {
           <a
             href={content.resumePdf}
             download={content.resumeDownloadName}
-            className="interactive-press group inline-flex h-10 items-center gap-2 rounded-[10px] bg-ink px-4 text-[15px] font-medium tracking-[-0.01em] text-white transition-colors hover:bg-[#242629]"
+            className="interactive-press group/bio inline-flex h-10 items-center gap-2 rounded-[10px] bg-ink px-4 text-[15px] font-medium tracking-[-0.01em] text-white transition-colors hover:bg-[#242629]"
           >
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 16 16"
-              fill="none"
+            <Download
+              width={18}
+              height={18}
               aria-hidden="true"
-              shapeRendering="crispEdges"
-              className="text-[var(--signal)] transition-transform duration-200 group-hover:-translate-y-0.5"
-            >
-              <rect x="7" y="2" width="2" height="7" fill="currentColor" />
-              <rect x="5" y="7" width="2" height="2" fill="currentColor" />
-              <rect x="9" y="7" width="2" height="2" fill="currentColor" />
-              <rect x="7" y="9" width="2" height="2" fill="currentColor" />
-              <rect x="2" y="12" width="12" height="2" fill="currentColor" />
-            </svg>
+              className="pixel-hop text-[var(--signal)]"
+            />
             <span>Download PDF</span>
           </a>
 
@@ -144,22 +107,14 @@ export default function ResumePage() {
             href={content.gmailUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="interactive-press group inline-flex h-10 items-center gap-2 rounded-[10px] border border-[var(--line)] bg-[var(--surface)] px-4 text-[15px] font-medium tracking-[-0.01em] text-ink transition-colors hover:bg-[var(--line-soft)]"
+            className="interactive-press group/bio inline-flex h-10 items-center gap-2 rounded-[10px] border border-[var(--line)] bg-[var(--surface)] px-4 text-[15px] font-medium tracking-[-0.01em] text-ink transition-colors hover:bg-[var(--line-soft)]"
           >
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 16 16"
-              fill="none"
+            <Mail
+              width={18}
+              height={18}
               aria-hidden="true"
-              shapeRendering="crispEdges"
-              className="text-[var(--signal-strong)] transition-transform duration-200 group-hover:-translate-y-0.5"
-            >
-              <path
-                fill="currentColor"
-                d="M1 3h14v10H1V3Zm2 2v1h2v1h2v1h2V7h2V6h2V5H3Zm0 2v4h10V7h-2v1H9v1H7V8H5V7H3Z"
-              />
-            </svg>
+              className="pixel-hop text-[var(--signal-strong)]"
+            />
             <span>Email me</span>
           </a>
 
@@ -167,12 +122,15 @@ export default function ResumePage() {
             href={content.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="interactive-press inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-[var(--line)] bg-[var(--surface)] px-4 text-[15px] font-medium tracking-[-0.01em] text-ink transition-colors hover:bg-[var(--line-soft)]"
+            className="interactive-press group/bio inline-flex h-10 items-center gap-2 rounded-[10px] border border-[var(--line)] bg-[var(--surface)] px-4 text-[15px] font-medium tracking-[-0.01em] text-ink transition-colors hover:bg-[var(--line-soft)]"
           >
+            <MessageText
+              width={18}
+              height={18}
+              aria-hidden="true"
+              className="pixel-hop text-[var(--signal-strong)]"
+            />
             <span>WhatsApp</span>
-            <span aria-hidden="true" className="text-[var(--ink-faint)]">
-              ↗
-            </span>
           </a>
         </div>
 

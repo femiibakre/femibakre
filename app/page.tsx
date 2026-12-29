@@ -1,23 +1,49 @@
 import type { CSSProperties } from "react";
+import { Mail, MessageText } from "pixelarticons/react";
 import { content } from "@/lib/content";
 import { Avatar } from "@/components/Avatar";
 import { GitHubSkyline } from "@/components/GitHubSkyline";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Chip } from "@/components/Chip";
+import { BioToken } from "@/components/BioIcons";
+import type { BioIconName } from "@/components/BioIcons";
+
+const BIO_ICONS = new Set<BioIconName>([
+  "pencil",
+  "smiley",
+  "hammer",
+  "figma",
+  "code",
+  "hourglass",
+  "grad",
+]);
 
 function renderRichText(text: string) {
-  return text.split(/(_[^_]+_)/g).map((part, i) =>
-    part.startsWith("_") && part.endsWith("_") ? (
-      <em
-        key={i}
-        className="italic underline decoration-[var(--ink-faint)] underline-offset-[3px]"
-      >
-        {part.slice(1, -1)}
-      </em>
-    ) : (
-      part
-    )
-  );
+  return text.split(/(\[[a-z]+:[^\]]+\]|_[^_]+_)/g).map((part, i) => {
+    if (part.startsWith("[") && part.endsWith("]")) {
+      const colon = part.indexOf(":");
+      const icon = part.slice(1, colon) as BioIconName;
+      const word = part.slice(colon + 1, -1);
+      if (BIO_ICONS.has(icon)) {
+        return (
+          <BioToken key={i} icon={icon}>
+            {word}
+          </BioToken>
+        );
+      }
+    }
+    if (part.startsWith("_") && part.endsWith("_")) {
+      return (
+        <em
+          key={i}
+          className="italic underline decoration-[var(--ink-faint)] underline-offset-[3px]"
+        >
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    return part;
+  });
 }
 
 export default function Home() {
@@ -43,11 +69,7 @@ export default function Home() {
               {content.name}
             </h1>
             <p className="mt-2 text-[16px] leading-[1.3] tracking-[-0.015em] text-[var(--ink-faint)] min-[701px]:text-[19px]">
-              <span className="italic">{content.pronunciation}</span>
-              <span aria-hidden className="mx-2 text-[var(--line)]">
-                ·
-              </span>
-              <span>{content.pronouns}</span>
+              {content.title}
             </p>
           </div>
         </div>
@@ -69,7 +91,7 @@ export default function Home() {
             {content.hero.closing}
           </p>
           <p className="enter-stage [--enter-delay:220ms]">
-            {content.hero.education}
+            {renderRichText(content.hero.education)}
           </p>
         </div>
 
@@ -79,33 +101,29 @@ export default function Home() {
             href={content.gmailUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="interactive-press inline-flex h-10 items-center gap-2 rounded-[10px] bg-ink px-4 text-[15px] font-medium tracking-[-0.01em] text-white transition-colors hover:bg-[#242629]"
+            className="interactive-press group/bio inline-flex h-10 items-center gap-2 rounded-[10px] bg-ink px-4 text-[15px] font-medium tracking-[-0.01em] text-white transition-colors hover:bg-[#242629]"
           >
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 16 16"
-              fill="none"
+            <Mail
+              width={18}
+              height={18}
               aria-hidden="true"
-              shapeRendering="crispEdges"
-            >
-              <path
-                fill="currentColor"
-                d="M1 3h14v10H1V3Zm2 2v1h2v1h2v1h2V7h2V6h2V5H3Zm0 2v4h10V7h-2v1H9v1H7V8H5V7H3Z"
-              />
-            </svg>
+              className="pixel-hop text-[var(--signal)]"
+            />
             <span>Email me</span>
           </a>
           <a
             href={content.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="interactive-press inline-flex h-10 items-center gap-2 rounded-[10px] border border-[var(--line)] bg-[var(--surface)] px-4 text-[15px] font-medium tracking-[-0.01em] text-ink transition-colors hover:bg-[var(--line-soft)]"
+            className="interactive-press group/bio inline-flex h-10 items-center gap-2 rounded-[10px] border border-[var(--line)] bg-[var(--surface)] px-4 text-[15px] font-medium tracking-[-0.01em] text-ink transition-colors hover:bg-[var(--line-soft)]"
           >
+            <MessageText
+              width={18}
+              height={18}
+              aria-hidden="true"
+              className="pixel-hop text-[var(--signal-strong)]"
+            />
             <span>Chat on WhatsApp</span>
-            <span aria-hidden="true" className="text-[var(--ink-faint)]">
-              ↗
-            </span>
           </a>
         </div>
       </section>
@@ -145,6 +163,7 @@ export default function Home() {
               category={project.category}
               gradient={project.gradient}
               image={project.image}
+              video={project.video}
               comingSoon={project.comingSoon}
               lead={hasLead && i === 0}
               enterDelay={180 + i * 60}

@@ -11,6 +11,7 @@ export type GalleryItem = {
   title: string;
   caption?: string;
   src?: string; // e.g. "/images/thumbnails/thumb-1.jpg" or "/videos/video.mp4"
+  poster?: string; // optional video poster frame
   aspect?: "16/9" | "4/3" | "4/5" | "1/1";
 };
 
@@ -112,7 +113,7 @@ export const content = {
   name: "Femi Bakre",
   pronunciation: "feh-mee bah-kreh",
   pronouns: "he/him",
-  title: "Product Designer", // used in the tab title & metadata
+  title: "Design Engineer", // used in the tab title, hero subtitle & metadata
   roleHeadline: "a product designer, brand and motion designer, and a cracked thumbnail designer.", // shown after your name in the hero
   email: "bakreoluwafemi22@gmail.com",
   gmailUrl: "https://mail.google.com/mail/?view=cm&fs=1&to=bakreoluwafemi22@gmail.com",
@@ -199,9 +200,10 @@ export const content = {
 
   // --- Hero -------------------------------------------------------
   hero: {
-    // Wrap any phrase in _underscores_ to italicize & underline it.
+    // Supported inline tokens: [pencil:word], [smiley:word], [hammer:word],
+    // [figma:word], [code:word], [hourglass:word], [grad:word], or _italic_.
     paragraphs: [
-      "I started designing in 2022, and I've spent every year since working out how to give people the best experience a product can. I've also always liked building things myself, so I learned to take my designs from Figma all the way to code.",
+      "I started [pencil:designing] in 2022, and I've spent every year since working out how to give people the best [smiley:experience] a product can. I've also always liked [hammer:building] things myself, so I learned to take my designs from [figma:Figma] all the way to [code:code].",
     ],
     // The middle paragraph reads: "<buildingLead> <chip> and <chip><closing>".
     buildingLead: "Now I solve the whole problem. Building",
@@ -219,7 +221,7 @@ export const content = {
     ] as BuildingChip[],
     closing: ", and I build them with the same care I design with.",
     education:
-      "I'm currently in my 4th year in computer engineering, and I'm a few semesters away from getting my BSc in Engineering.",
+      "I'm currently in my [hourglass:4th year] in computer engineering, and I'm a few semesters away from getting my [grad:BSc] in Engineering.",
   },
 
   // --- Trusted by brands ------------------------------------------
@@ -252,7 +254,7 @@ export const content = {
       galleryColumns: 3,
       uploadFolder: "public/images/thumbnails/",
       gradient: "linear-gradient(135deg,#ffe9e9 0%,#fff3d6 100%)",
-      image: "/images/thumbnails/1.webp",
+      image: "/images/thumbnails/3.webp",
       gallery: [
         {
           title: "Real Or Fake",
@@ -378,6 +380,42 @@ export const content = {
         },
       ],
     },
+    {
+      slug: "motiondesigns",
+      title: "Motion Designs",
+      description:
+        "Product launch films and motion ads crafted with crisp pacing, kinetic typography, and clean transitions.",
+      category: "Motion Design",
+      mediaType: "videos",
+      aspectRatio: "16/9",
+      uploadFolder: "public/videos/",
+      gradient: "linear-gradient(135deg,#eafff3 0%,#e6f2ff 100%)",
+      image: "/images/motion/sixtyfour.jpg",
+      video: "/videos/sixtyfour-atlas-product-ad.mp4",
+      gallery: [
+        {
+          title: "CaldotCare Ad",
+          caption: "Motion Ad · 01",
+          src: "/videos/caldotcare-ad.mp4",
+          poster: "/images/motion/caldot.jpg",
+          aspect: "16/9",
+        },
+        {
+          title: "Teeket Product Ad",
+          caption: "Product Film · 02",
+          src: "/videos/teeket-product-ad.mp4",
+          poster: "/images/motion/teeket.jpg",
+          aspect: "16/9",
+        },
+        {
+          title: "SixtyFour Atlas Product Ad",
+          caption: "Product Film · 03",
+          src: "/videos/sixtyfour-atlas-product-ad.mp4",
+          poster: "/images/motion/sixtyfour.jpg",
+          aspect: "16/9",
+        },
+      ],
+    },
   ] as WorkProject[],
 
   // --- Side projects ---------------------------------------------
@@ -410,7 +448,7 @@ export const content = {
 
   // --- Resume (/resume page) -------------------------------------
   resume: {
-    headline: "Product, Brand & Thumbnail Designer",
+    headline: "Design Engineer",
     phone: "+234 810 814 5962",
     locationLabel: "Remote — Lagos & Ogun State, Nigeria",
     linkedinLabel: "linkedin.com/in/femiibakre",

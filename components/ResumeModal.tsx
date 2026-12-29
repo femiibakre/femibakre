@@ -157,7 +157,10 @@ export function ResumeModal({
                     Summary
                   </h3>
                   <p className="mt-2 text-[var(--ink-soft)]">
-                    {content.hero.paragraphs.join(" ").replace(/_/g, "")}
+                    {content.hero.paragraphs
+                      .join(" ")
+                      .replace(/\[[a-z]+:([^\]]+)\]/g, "$1")
+                      .replace(/_/g, "")}
                   </p>
                 </section>
 

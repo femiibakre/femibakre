@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Mail, MessageText } from "pixelarticons/react";
 import { content } from "@/lib/content";
 import { CopyEmailButton } from "./CopyEmailButton";
 import { PixelStudio } from "./PixelStudio";
@@ -63,21 +64,14 @@ export function Footer() {
           href={content.gmailUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="interactive-press inline-flex h-10 items-center gap-2 rounded-[10px] bg-ink px-4 text-[14.5px] font-medium tracking-[-0.01em] text-white transition-colors hover:bg-[#242629]"
+          className="interactive-press group/bio inline-flex h-10 items-center gap-2 rounded-[10px] bg-ink px-4 text-[14.5px] font-medium tracking-[-0.01em] text-white transition-colors hover:bg-[#242629]"
         >
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 16 16"
-            fill="none"
+          <Mail
+            width={18}
+            height={18}
             aria-hidden="true"
-            shapeRendering="crispEdges"
-          >
-            <path
-              fill="currentColor"
-              d="M1 3h14v10H1V3Zm2 2v1h2v1h2v1h2V7h2V6h2V5H3Zm0 2v4h10V7h-2v1H9v1H7V8H5V7H3Z"
-            />
-          </svg>
+            className="pixel-hop text-[var(--signal)]"
+          />
           <span>Email me</span>
         </a>
 
@@ -85,12 +79,15 @@ export function Footer() {
           href={content.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="interactive-press inline-flex h-10 items-center gap-2 rounded-[10px] border border-[var(--line)] bg-[var(--surface)] px-4 text-[14.5px] font-medium tracking-[-0.01em] text-ink transition-colors hover:bg-[var(--line-soft)]"
+          className="interactive-press group/bio inline-flex h-10 items-center gap-2 rounded-[10px] border border-[var(--line)] bg-[var(--surface)] px-4 text-[14.5px] font-medium tracking-[-0.01em] text-ink transition-colors hover:bg-[var(--line-soft)]"
         >
+          <MessageText
+            width={18}
+            height={18}
+            aria-hidden="true"
+            className="pixel-hop text-[var(--signal-strong)]"
+          />
           <span>Chat on WhatsApp</span>
-          <span aria-hidden="true" className="text-[var(--ink-faint)]">
-            ↗
-          </span>
         </a>
 
         <CopyEmailButton email={content.email} />

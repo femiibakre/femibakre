@@ -98,6 +98,7 @@ export function ProtectedGallery({
                   <div className="relative overflow-hidden rounded-xl bg-black">
                     <video
                       src={item.src}
+                      poster={item.poster}
                       controls
                       controlsList="nodownload noplaybackrate"
                       disablePictureInPicture
@@ -106,6 +107,7 @@ export function ProtectedGallery({
                       loop
                       muted={idx === 0}
                       autoPlay={idx === 0}
+                      preload="metadata"
                       onContextMenu={(e) => e.preventDefault()}
                       className="block w-full select-none"
                     >
