@@ -27,7 +27,7 @@ export function BackBar() {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="enter-stage pt-8 [--enter-delay:40ms] sm:pt-10"
+      className="enter-stage pt-2 [--enter-delay:40ms] print:hidden"
     >
       <div className="inline-flex max-w-full items-center gap-2.5 rounded-[14px] border border-black/[0.05] bg-white/95 p-1.5 pr-4 shadow-[0_6px_24px_rgba(16,17,18,0.07),0_1px_3px_rgba(16,17,18,0.04)] backdrop-blur-md">
         <Link

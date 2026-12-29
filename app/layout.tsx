@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, Fraunces } from "next/font/google";
+import { Geist, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { BackBar } from "@/components/BackBar";
 import { Footer } from "@/components/Footer";
-import { DynamicIsland } from "@/components/DynamicIsland";
 import { MediaGuard } from "@/components/ProtectedMedia";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { CursorPill } from "@/components/CursorPill";
 import { content } from "@/lib/content";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -46,12 +47,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${fraunces.variable} h-full`}
+      className={`${geist.variable} ${fraunces.variable} h-full`}
     >
       <body className="flex min-h-full flex-col overflow-x-clip">
         <MediaGuard />
-        <DynamicIsland />
-        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-4 sm:px-8">
+        <ScrollProgress />
+        <CursorPill />
+        {/* DynamicIsland — hidden for now. To restore, re-add:
+            import { DynamicIsland } from "@/components/DynamicIsland";
+            <DynamicIsland /> */}
+        <div className="relative z-10 mx-auto w-[min(920px,calc(100%-40px))]">
           <Header />
           <BackBar />
           {children}

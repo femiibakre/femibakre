@@ -13,6 +13,12 @@
   --line-soft: #eef0f2;
   --surface: #f6f7f8;
   --surface-soft: #fafafa;
+  --body: #3d4146; /* long-form paragraph text */
+
+  /* Signal accent (live dots, progress, cursor pill) */
+  --signal: #83df9a;
+  --signal-ink: #0c1f13;
+  --signal-strong: #42b465;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -27,7 +33,7 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-ink: var(--ink);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
@@ -45,7 +51,9 @@ html {
 body {
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -370,12 +378,154 @@ video {
 }
 
 /* ------------------------------------------------------------------ *
+ * Pixel-stepped portrait frame (20-point stepped corners)
+ * ------------------------------------------------------------------ */
+.pixel-frame {
+  --s: 6px;
+  clip-path: polygon(
+    calc(var(--s) * 2) 0,
+    calc(100% - var(--s) * 2) 0,
+    calc(100% - var(--s) * 2) var(--s),
+    calc(100% - var(--s)) var(--s),
+    calc(100% - var(--s)) calc(var(--s) * 2),
+    100% calc(var(--s) * 2),
+    100% calc(100% - var(--s) * 2),
+    calc(100% - var(--s)) calc(100% - var(--s) * 2),
+    calc(100% - var(--s)) calc(100% - var(--s)),
+    calc(100% - var(--s) * 2) calc(100% - var(--s)),
+    calc(100% - var(--s) * 2) 100%,
+    calc(var(--s) * 2) 100%,
+    calc(var(--s) * 2) calc(100% - var(--s)),
+    var(--s) calc(100% - var(--s)),
+    var(--s) calc(100% - var(--s) * 2),
+    0 calc(100% - var(--s) * 2),
+    0 calc(var(--s) * 2),
+    var(--s) calc(var(--s) * 2),
+    var(--s) var(--s),
+    calc(var(--s) * 2) var(--s)
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * Custom cursor pill — hides the native cursor over [data-cursor]
+ * targets once the pill component has mounted (fine pointers only).
+ * ------------------------------------------------------------------ */
+@media (pointer: fine) {
+  .has-cursor-pill [data-cursor],
+  .has-cursor-pill [data-cursor] * {
+    cursor: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Sibling focus dimming — hovering one item fades the others
+ * ------------------------------------------------------------------ */
+.dim-siblings > * {
+  transition: opacity 0.2s ease-out;
+}
+
+@media (hover: hover) {
+  .dim-siblings:hover > *:not(:hover) {
+    opacity: 0.4;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Pixel-art studio — frame-stepped micro animations
+ * ------------------------------------------------------------------ */
+@keyframes pixel-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pixel-steam {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-2px);
+    opacity: 0;
+  }
+}
+
+.pixel-blink {
+  animation: pixel-blink 1.1s steps(1, end) infinite;
+}
+
+.pixel-tail-a {
+  animation: pixel-blink 1.6s steps(1, end) infinite;
+}
+
+.pixel-tail-b {
+  animation: pixel-blink 1.6s steps(1, end) infinite reverse;
+}
+
+.pixel-steam {
+  transform-box: fill-box;
+  animation: pixel-steam 1.4s steps(2, end) infinite;
+}
+
+/* ------------------------------------------------------------------ *
+ * Print stylesheet for /resume (clean single-column/2-col PDF print)
+ * ------------------------------------------------------------------ */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    min-height: 0 !important;
+  }
+
+  footer,
+  .cv-actions {
+    display: none !important;
+  }
+
+  .cv-section {
+    grid-template-columns: 110px minmax(0, 1fr) !important;
+    margin-top: 28px !important;
+    padding-top: 18px !important;
+  }
+
+  .cv-section h2 {
+    position: static !important;
+    font-size: 14px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .cv-list {
+    gap: 22px !important;
+  }
+
+  .cv-entry {
+    break-inside: avoid;
+  }
+
+  .cv-summary,
+  .cv-section p,
+  .cv-section li {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+/* ------------------------------------------------------------------ *
  * Respect reduced-motion preferences.
  * ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
   .enter-stage,
   .story-ring::before,
   .story-ring-portrait::before,
+  .pixel-blink,
+  .pixel-steam,
+  .pixel-tail-a,
+  .pixel-tail-b,
   .eq-bar,
   .story-dialog[open] {
     animation: none;

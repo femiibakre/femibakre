@@ -240,8 +240,8 @@ export function DynamicIsland() {
   return (
     <div
       ref={containerRef}
-      className={`fixed left-1/2 z-50 -translate-x-1/2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        scrolled || expanded ? "top-3 sm:top-4" : "top-[37px] sm:top-[41px]"
+      className={`fixed left-1/2 z-50 -translate-x-1/2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] print:hidden ${
+        scrolled || expanded ? "top-3 sm:top-4" : "top-[29px]"
       }`}
     >
       {/* Persistent audio element — NEVER unmounts when Dynamic Island closes */}

@@ -12,21 +12,20 @@ function initials(name: string): string {
 }
 
 export function Avatar({ size = "sm" }: { size?: "sm" | "portrait" }) {
-  const isPortrait = size === "portrait";
-
-  if (isPortrait) {
+  if (size === "portrait") {
     return (
-      <div className="h-[132px] w-[118px] overflow-hidden rounded-[26px] border border-black/[0.08] bg-white shadow-[0_6px_20px_-10px_rgba(16,17,18,0.12)]">
+      <div className="pixel-frame relative h-20 w-20 shrink-0 bg-[var(--surface)] min-[701px]:h-[108px] min-[701px]:w-[108px]">
         {content.avatarImage ? (
           <Image
             src={content.avatarImage}
             alt={content.name}
-            width={118}
-            height={132}
-            className="h-full w-full object-cover"
+            fill
+            priority
+            sizes="108px"
+            className="object-cover"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-ink text-[22px] font-semibold text-white">
+          <div className="flex h-full w-full items-center justify-center bg-ink text-[22px] font-medium text-white">
             {initials(content.name)}
           </div>
         )}

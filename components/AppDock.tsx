@@ -238,7 +238,7 @@ export function AppDock() {
   return (
     <section
       aria-label="Tools and apps"
-      className="enter-stage mt-8 flex justify-center [--enter-delay:260ms] sm:mt-10"
+      className="enter-stage mt-8 flex justify-start [--enter-delay:260ms]"
     >
       <div className="ios-glass-dock inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-[22px] p-2.5 sm:flex-nowrap sm:gap-1.5 sm:rounded-[22px] sm:px-2.5 sm:py-2">
         {apps.map((app) => (

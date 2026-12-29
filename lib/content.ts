@@ -51,9 +51,42 @@ export type BuildingChip = {
   label: string;
   href?: string;
   color: string; // little icon square (CSS color or gradient)
+  tagline?: string;
 };
 
-export type NavItem = { label: string; href: string; action?: "resume" };
+export type WritingPost = {
+  slug: string;
+  title: string;
+  date: string;
+  summary?: string;
+  href?: string;
+};
+
+export type NavItem = { label: string; href: string };
+
+export type ResumeExperience = {
+  company: string;
+  role: string;
+  period: string;
+  current?: boolean;
+  icon: "freelance" | "car" | "agency";
+  bullets: string[];
+};
+
+export type ResumeProduct = {
+  name: string;
+  status: string;
+  color: string;
+  href?: string;
+  description: string;
+};
+
+export type ResumeEducation = {
+  degree: string;
+  institution: string;
+  period: string;
+  details?: string;
+};
 export type Social = { label: string; href: string };
 export type SpotifyTrack = {
   title: string;
@@ -84,6 +117,7 @@ export const content = {
   email: "bakreoluwafemi22@gmail.com",
   gmailUrl: "https://mail.google.com/mail/?view=cm&fs=1&to=bakreoluwafemi22@gmail.com",
   whatsappUrl: "https://wa.me/2348108145962",
+  githubUsername: "femiibakre", // powers the contribution skyline on the homepage
   siteUrl: "https://femibakre.com",
   location: "Lagos",
   timezone: "Africa/Lagos",
@@ -158,34 +192,34 @@ export const content = {
 
   // --- Top-right navigation --------------------------------------
   nav: [
-    { label: "Resume", href: "#resume", action: "resume" },
-    {
-      label: "Email",
-      href: "https://mail.google.com/mail/?view=cm&fs=1&to=bakreoluwafemi22@gmail.com",
-    },
-    { label: "WhatsApp", href: "https://wa.me/2348108145962" },
+    { label: "Resume", href: "/resume" },
+    { label: "Writing", href: "/writing" },
+    { label: "Gallery", href: "/gallery" },
   ] as NavItem[],
 
   // --- Hero -------------------------------------------------------
   hero: {
     // Wrap any phrase in _underscores_ to italicize & underline it.
     paragraphs: [
-      "An _award-winning designer_ turning ideas into brands, digital products, and things people love to interact with. I'm a _brand and product designer_, _motion and video editor_, _youtube thumbnail designer_, with a soft spot for ambitious ideas, thoughtful details, and making complicated things feel simple.",
+      "I started designing in 2022, and I've spent every year since working out how to give people the best experience a product can. I've also always liked building things myself, so I learned to take my designs from Figma all the way to code.",
     ],
-    // The final paragraph reads: "Lately, I've been designing and building
-    // <chip> and <chip><closing>". Edit the chips and closing text below.
+    // The middle paragraph reads: "<buildingLead> <chip> and <chip><closing>".
+    buildingLead: "Now I solve the whole problem. Building",
     building: [
       {
         label: "Orynlabs",
         color: "linear-gradient(135deg,#7c9cff,#5b73ff)",
+        tagline: "Design & engineering studio building clear digital products.",
       },
       {
-        label: "TeeketAfrica",
+        label: "Teeketafrica",
         color: "linear-gradient(135deg,#ffb37c,#ff5b8a)",
+        tagline: "Modern event discovery and ticketing built for Africa.",
       },
     ] as BuildingChip[],
-    closing:
-      ", while studying computer engineering in my 4th year, experimenting with AI, getting closer to the technical side of the products I design, and exploring just how much one person can create.",
+    closing: ", and I build them with the same care I design with.",
+    education:
+      "I'm currently in my 4th year in computer engineering, and I'm a few semesters away from getting my BSc in Engineering.",
   },
 
   // --- Trusted by brands ------------------------------------------
@@ -363,6 +397,99 @@ export const content = {
       comingSoon: true,
     },
   ] as SideProject[],
+
+  // --- Writing (/writing page) -----------------------------------
+  writingIntro:
+    "Notes on product design, visual craft, YouTube thumbnail psychology, and building from Figma to code.",
+  writing: [] as WritingPost[],
+
+  // --- Gallery (/gallery page) -----------------------------------
+  galleryIntro:
+    "A visual archive of selected thumbnails, matchday posters, brand explorations, and campaign visuals.",
+  gallery: [] as GalleryItem[],
+
+  // --- Resume (/resume page) -------------------------------------
+  resume: {
+    headline: "Product, Brand & Thumbnail Designer",
+    phone: "+234 810 814 5962",
+    locationLabel: "Remote — Lagos & Ogun State, Nigeria",
+    linkedinLabel: "linkedin.com/in/femiibakre",
+    linkedinUrl: "https://www.linkedin.com/in/femiibakre/",
+    summary:
+      "Designer and builder creating clear, high-impact visual identities, digital products, and YouTube thumbnails since 2022 — taking ideas from Figma all the way to code while completing a B.Eng. in Computer Engineering.",
+    experience: [
+      {
+        company: "Freelance",
+        role: "Product, Brand & Thumbnail Designer",
+        period: "2022 – Present",
+        current: true,
+        icon: "freelance",
+        bullets: [
+          "Developed comprehensive brand identities, digital assets, and high-impact visual designs tailored to the strategic goals of diverse startups and businesses.",
+          "Designed high-CTR YouTube thumbnails and sports/iGaming promotional campaigns grounded in visual psychology, strong contrast, and mobile readability.",
+        ],
+      },
+      {
+        company: "CaldotCare",
+        role: "Designer",
+        period: "Mar 2026 – Oct 2026",
+        icon: "car",
+        bullets: [
+          "Created engaging marketing visuals and cohesive brand assets to promote vehicle care and maintenance services across physical and digital channels.",
+        ],
+      },
+      {
+        company: "TKN Agency",
+        role: "Creative Lead",
+        period: "May 2025 – Nov 2025",
+        icon: "agency",
+        bullets: [
+          "Directed creative strategy, managed design workflows, and produced multi-channel visual campaigns that elevated client brand presence.",
+        ],
+      },
+    ] as ResumeExperience[],
+    products: [
+      {
+        name: "Orynlabs",
+        status: "Building",
+        color: "linear-gradient(135deg,#7c9cff,#5b73ff)",
+        description:
+          "Design and engineering studio focused on taking product ideas from early visual exploration in Figma all the way to production code.",
+      },
+      {
+        name: "Teeketafrica",
+        status: "Building",
+        color: "linear-gradient(135deg,#ffb37c,#ff5b8a)",
+        description:
+          "Modern event discovery and ticketing platform built for Africa — designed and engineered end-to-end with the same care.",
+      },
+    ] as ResumeProduct[],
+    education: [
+      {
+        degree: "B.Eng., Computer Engineering",
+        institution: "Olabisi Onabanjo University, Ago Iwoye",
+        period: "4th year, in progress",
+        details:
+          "A few semesters away from completing a Bachelor of Engineering in Computer Engineering, bridging visual craft with technical implementation.",
+      },
+    ] as ResumeEducation[],
+    skills: [
+      "Brand Identity",
+      "Product & UI Design",
+      "High-CTR Thumbnail Design",
+      "Logo Design",
+      "Creative Concepting",
+      "Storytelling",
+      "Creative Thinking",
+      "Figma to Code",
+      "Figma",
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "After Effects",
+      "Higgsfield",
+      "Flow AI",
+    ],
+  },
 
   // --- Contact ----------------------------------------------------
   contact: {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { content } from "@/lib/content";
 import { ProtectedGallery } from "@/components/ProtectedMedia";
+import { ReadDock } from "@/components/ReadDock";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -28,17 +29,35 @@ export default async function WorkPage({ params }: Params) {
   const project = content.work.find((p) => p.slug === slug);
   if (!project || project.comingSoon) notFound();
 
+  const dockItems = project.gallery.map((item, idx) => ({
+    id: `piece-${idx}`,
+    title: item.title,
+  }));
+
   return (
-    <main className="scroll-mt-24 pt-6 sm:pt-8">
-      {/* Title */}
-      <header className="enter-stage [--enter-delay:70ms]">
-        <span className="text-[12px] font-medium uppercase tracking-[0.08em] text-[var(--ink-faint)]">
-          {project.category}
-        </span>
-        <h1 className="mt-2 text-[1.45rem] font-semibold leading-[1.2] tracking-[-0.01em] text-ink sm:text-[1.75rem]">
+    <main className="scroll-mt-24 pt-10 min-[701px]:pt-14">
+      {/* Case study / showcase header */}
+      <header className="enter-stage max-w-[640px] [--enter-delay:70ms]">
+        <div className="inline-flex items-center gap-2 text-[14px] text-[var(--ink-faint)]">
+          <span
+            aria-hidden="true"
+            className="h-[7px] w-[7px] rounded-[2px] bg-[var(--signal-strong)]"
+          />
+          <span>{project.category}</span>
+          <span aria-hidden="true" className="text-[var(--line)]">
+            ·
+          </span>
+          <span className="tabular-nums">
+            {project.gallery.length}{" "}
+            {project.gallery.length === 1 ? "piece" : "pieces"}
+          </span>
+        </div>
+
+        <h1 className="mt-3 text-[clamp(32px,5.2vw,48px)] font-medium leading-[1.1] tracking-[-0.045em] text-ink">
           {project.title}
         </h1>
-        <p className="mt-3 max-w-[520px] text-[14px] leading-[1.6] text-[var(--ink-soft)]">
+
+        <p className="mt-4 text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--body)] min-[701px]:text-[18px]">
           {project.description}
         </p>
       </header>
@@ -52,7 +71,8 @@ export default async function WorkPage({ params }: Params) {
         columns={project.galleryColumns}
       />
 
-      <div className="mt-12 border-t border-[var(--line)] pt-6 text-[13px]">
+      {/* Next / back navigation */}
+      <div className="mt-20 border-t border-[var(--line)] pt-8 text-[15px] min-[701px]:mt-28">
         <Link
           href="/"
           className="group inline-flex items-center gap-2 font-medium text-ink"
@@ -66,6 +86,9 @@ export default async function WorkPage({ params }: Params) {
           <span className="link-grow pb-0.5">Back to all work</span>
         </Link>
       </div>
+
+      {/* Floating scroll progress + jump dock */}
+      <ReadDock projectTitle={project.title} items={dockItems} />
     </main>
   );
 }

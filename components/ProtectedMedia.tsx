@@ -63,10 +63,10 @@ export function ProtectedGallery({
         : "grid-cols-1 sm:grid-cols-2";
   const imageSizes =
     mediaType === "videos" || columns === 1
-      ? "(max-width: 640px) 100vw, 1180px"
+      ? "(max-width: 700px) 100vw, 920px"
       : columns === 3
-        ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-        : "(max-width: 640px) 100vw, 580px";
+        ? "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 300px"
+        : "(max-width: 700px) 100vw, 450px";
 
   useEffect(() => {
     if (!lightboxItem) return;
@@ -86,10 +86,11 @@ export function ProtectedGallery({
           return (
             <figure
               key={`${item.title}-${idx}`}
+              id={`piece-${idx}`}
               data-protected-media
               onContextMenu={(e) => e.preventDefault()}
               onDragStart={(e) => e.preventDefault()}
-              className="enter-stage"
+              className="enter-stage scroll-mt-24"
               style={{ ["--enter-delay" as string]: `${120 + idx * 45}ms` }}
             >
               {mediaType === "videos" ? (
@@ -129,7 +130,8 @@ export function ProtectedGallery({
                   type="button"
                   onClick={() => setLightboxItem(item)}
                   aria-label={`View ${item.title} larger`}
-                  className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-xl ${ratio}`}
+                  data-cursor="Zoom"
+                  className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-[14px] bg-[var(--surface)] shadow-[inset_0_0_0_1px_rgba(16,17,18,0.08)] ${ratio}`}
                 >
                   <Image
                     src={item.src}
@@ -159,13 +161,13 @@ export function ProtectedGallery({
                 </div>
               )}
 
-              <figcaption className="mt-2.5 px-0.5">
+              <figcaption className="mt-3 px-0.5">
                 {item.caption && (
-                  <div className="truncate text-[12px] leading-[1.4] text-[var(--ink-faint)]">
+                  <div className="truncate text-[13px] leading-[1.4] text-[var(--ink-faint)]">
                     {item.caption}
                   </div>
                 )}
-                <div className="mt-0.5 text-[14px] font-semibold leading-[1.35] tracking-[-0.01em] text-ink">
+                <div className="mt-0.5 text-[15.5px] font-medium leading-[1.35] tracking-[-0.02em] text-ink">
                   {item.title}
                 </div>
               </figcaption>

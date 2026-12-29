@@ -10,10 +10,12 @@ export function Thumb({
   title,
   gradient,
   image,
+  sizes = "(max-width: 700px) 100vw, 460px",
 }: {
   title: string;
   gradient: string;
   image?: string;
+  sizes?: string;
 }) {
   if (image) {
     return (
@@ -23,7 +25,7 @@ export function Thumb({
           alt={title}
           fill
           draggable={false}
-          sizes="(max-width: 640px) 100vw, 600px"
+          sizes={sizes}
           className="pointer-events-none select-none object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
         />
         <div aria-hidden="true" className="absolute inset-0 z-10" />
